@@ -1,0 +1,2 @@
+NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
+40,WEEK 20,2026-02-26,Yodawewa,6.278416809,81.31104028,HAMBANTOTA,Tissamaharama,"3,499",12.5,"8,350",275,"8,075",2/24/2026,11.75,"7,300","7,025",86.99, -,Yes,MC=98(17''),Normal,56,"1,050"

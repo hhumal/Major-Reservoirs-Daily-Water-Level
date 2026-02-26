@@ -1,0 +1,2 @@
+NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
+56,WEEK 20,2026-02-26,Alikota ara,6.769558955,81.09951305,MONARAGALA,Wellawaya,,52.5,"4,987",209,"4,778",2/26/2026,36.08,"3,134","2,925",61.22, -,#REF!,"Spill= 133.29 (5"")LB=(1.5'')",Normal,133,"1,853"

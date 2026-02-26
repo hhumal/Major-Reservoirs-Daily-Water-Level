@@ -1,0 +1,2 @@
+NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
+8,WEEK 20,2026-02-26,Senanayaka Sam,7.188962166,81.48412716,AMPARA,Ampara,"120,204",110.0,"770,012",0,"770,012",2/26/2026,9.50,"443,000","443,000",57.53, -,Yes,"GO=2956(4'@5) LB=0, RB=0, River =0 Power house =800",Normal,"2,956","327,012"
