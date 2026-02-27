@@ -1,3 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
-5,WEEK 20,2026-02-26,Pannalgama,7.080412029,81.62799434,AMPARA,Ampara,"4,601",41.0,"27,564","2,500","25,064",2/26/2026,41.1,"27,700","25,200",100.0, -,Yes,"Spill=7.03(1"") SD=(4""@1)",Normal,7,-136
-5,WEEK 20,2026-02-27,Pannalgama,7.080412029,81.62799434,AMPARA,Ampara,"4,601",41.0,"27,564","2,500","25,064",2/26/2026,41.00,"27,600","25,100",100.0, -,No,"SD=(4""@1)",,,-36
+5,WEEK 20,2026-02-26,Pannalgama,7.080412029,81.62799434,AMPARA,Ampara,"4,601",41.0,"27,564","2,500","25,064",2/26/2026,41.1,"27,700","25,200",100.0, -,Yes,"Spill=7.03(1"") SD=(4""@1)",Normal,7.0,-136
+5,WEEK 20,2026-02-27,Pannalgama,7.080412029,81.62799434,AMPARA,Ampara,"4,601",41.0,"27,564","2,500","25,064",2/27/2026,41.0,"27,600","25,100",100.0, -,No,"SD=(4""@1)",,,-36
