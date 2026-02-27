@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 26,WEEK 20,2026-02-26,Morana,7.272728093,81.16521276,BADULLA,Mapakadawewa,"1,302",29.5,"13,450",2025,"11,425",2/26/2026,29.33,"13,220","11,195",97.99, -,No,"GO=0, RB=0"",LB=2''",Normal,0,230
+26,WEEK 20,2026-02-27,Morana,7.272728093,81.16521276,BADULLA,Mapakadawewa,"1,302",29.5,"13,450",2025,"11,425",2/26/2026,29.33,"13,220","11,195",97.99, -,No,"GO=0, RB=0"",LB=2''",Normal,0,230

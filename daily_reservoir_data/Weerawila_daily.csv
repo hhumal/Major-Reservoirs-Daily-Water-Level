@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 39,WEEK 20,2026-02-26,Weerawila,6.285519022,81.2342229,HAMBANTOTA,Tissamaharama,"2,599",13.25,"11,674","1,300","10,374",2/24/2026,12.58,"10,075","8,775",84.58, -,No,#REF!,,,"1,599"
+39,WEEK 20,2026-02-27,Weerawila,6.285519022,81.2342229,HAMBANTOTA,Tissamaharama,"2,599",13.25,"11,674","1,300","10,374",2/24/2026,12.58,"10,075","8,775",84.58, -,No,#REF!,,,"1,599"

@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 13,WEEK 20,2026-02-26,Manankattiya,8.207229047,80.66497931,ANURADAPURA,Huruluwewa,"1,050",18.08,"4,864",300,"4,564",2/26/2026,15.75,"3,638","3,338",73.12, -,No,SD=0,,,"1,227"
+13,WEEK 20,2026-02-27,Manankattiya,8.207229047,80.66497931,ANURADAPURA,Huruluwewa,"1,050",18.08,"4,864",300,"4,564",2/26/2026,15.75,"3,638","3,338",73.12, -,No,SD=0,,,"1,227"

@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 12,WEEK 20,2026-02-26,Mahawilachchiya,8.459789846,80.20618232,ANURADAPURA,Anuradhapura,"2,664",22.15,"32,509","1,000","31,509",2/25/2026,22.33,"32,800","31,800",100.0, -,Yes,"Spill=81.15(2"")RBMC=70.52, LBMC=30.68",Normal,81,-291
+12,WEEK 20,2026-02-27,Mahawilachchiya,8.459789846,80.20618232,ANURADAPURA,Anuradhapura,"2,664",22.15,"32,509","1,000","31,509",2/25/2026,22.33,"32,800","31,800",100.0, -,Yes,"Spill=81.15(2"")RBMC=79.26, LBMC=55.22",Normal,81,-291

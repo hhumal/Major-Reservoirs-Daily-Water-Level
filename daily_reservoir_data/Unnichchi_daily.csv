@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 29,WEEK 20,2026-02-26,Unnichchi,7.600298319,81.5344434,BATTICALOA,Rugam,"15,389",33.0,"55,047",85,"54,962",2/26/2026,33.25,"55,020","54,935",99.95,0.0,Yes,"Spill=582(3"") LB=(0),RB=(0)",Normal,582,27
+29,WEEK 20,2026-02-27,Unnichchi,7.600298319,81.5344434,BATTICALOA,Rugam,"15,389",33.0,"55,047",85,"54,962",2/26/2026,33.08,"55,020","54,935",99.95,0.0,Yes,"Spill=112(1"") GO=348(12""@1) LB=(2""@2),RB=(0)",Normal,460,27

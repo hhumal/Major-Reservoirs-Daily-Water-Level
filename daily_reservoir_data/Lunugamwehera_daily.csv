@@ -1,2 +1,3 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 33,WEEK 20,2026-02-26,Lunugamwehera,6.387886279,81.20194596,HAMBANTOTA,Tissamaharama,"13,499",41.0,"183,788","13,320","170,468",2/24/2026,36.67,"153,097","139,777",82.0, -,No,"SD =0,RBMC=9(0.04'@1),LBMC=256(1.2'@1)",,,"30,691"
+33,WEEK 20,2026-02-27,Lunugamwehera,6.387886279,81.20194596,HAMBANTOTA,Tissamaharama,"13,499",41.0,"183,788","13,320","170,468",2/24/2026,36.67,"153,097","139,777",82.0, -,No,"SD =0,RBMC=9(0.04'@1),LBMC=256(1.2'@1)",,,"30,691"
