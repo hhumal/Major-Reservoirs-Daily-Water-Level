@@ -1,4 +1,4 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 43,WEEK 20,2026-02-26,Dewahuwa,7.800638817,80.55229528,KANDY,Dambulla,"3,000",29.3,"11,000",100,"10,900",2/23/2026,28.89,"10,180","10,080",92.48,0.0,Yes,Spill=296.76,Normal,297,820
 43,WEEK 20,2026-02-27,Dewahuwa,7.800638817,80.55229528,KANDY,Dambulla,"3,000",29.3,"11,000",100,"10,900",2/23/2026,28.89,"10,180","10,080",92.48,0.0,Yes,Spill=296.76,Normal,297,820
-43,WEEK 20,2026-03-01,Dewahuwa,7.800638817,80.55229528,KANDY,Dambulla,"3,000",29.3,"11,000",100,"10,900",2/23/2026,28.89,"10,180","10,080",92.48,0.0,Yes,Spill=296.76,Normal,297,820
+43,WEEK 20,2026-03-01,Dewahuwa,7.800638817,80.55229528,KANDY,Dambulla,"3,000",29.3,"11,000",100,"10,900",3/1/2026,29.32,"11,000","10,900",100.0,0.0,No,SD=89.193,Normal,297,0
