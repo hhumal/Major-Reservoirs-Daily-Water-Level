@@ -1,3 +1,4 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 28,WEEK 20,2026-02-26,Rugam,7.640166981,81.48054172,BATTICALOA,Rugam,"9,753",15.67,"18,565",0,"18,565",2/26/2026,14.75,"16,279","16,279",87.69,0.0,No,"LB=0'', RB=0''",,,"2,286"
 28,WEEK 20,2026-02-27,Rugam,7.640166981,81.48054172,BATTICALOA,Rugam,"9,753",15.67,"18,565",0,"18,565",2/27/2026,14.75,"16,279","16,279",87.69,0.0,No,"LB=0'', RB=0''",,,"2,286"
+28,WEEK 20,2026-03-01,Rugam,7.640166981,81.48054172,BATTICALOA,Rugam,"9,753",15.67,"18,565",0,"18,565",3/1/2026,14.75,"16,279","16,279",87.69,0.0,No,"LB=0'', RB=0''",,,"2,286"

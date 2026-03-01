@@ -1,3 +1,4 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
 14,WEEK 20,2026-02-26,Nachchaduwa,8.248080144,80.49010331,ANURADAPURA,Nachchaduwa,"7,000",25.0,"45,157",100,"45,057",2/26/2026,24.0,"43,050","42,950",95.32,0.0,No,"SD MC=0(0), HLMC=0cm, LLMC=0cm ,NLL=0  NHL=0",,,"2,107"
 14,WEEK 20,2026-02-27,Nachchaduwa,8.248080144,80.49010331,ANURADAPURA,Nachchaduwa,"7,000",25.0,"45,157",100,"45,057",2/27/2026,23.92,"42,610","42,510",94.35,0.0,No,"SD MC=0(0), HLMC=0cm, LLMC=0cm ,NLL=0  NHL=0",,,"2,547"
+14,WEEK 20,2026-03-01,Nachchaduwa,8.248080144,80.49010331,ANURADAPURA,Nachchaduwa,"7,000",25.0,"45,157",100,"45,057",2/27/2026,23.92,"42,610","42,510",94.35,0.0,No,"SD MC=0(0), HLMC=0cm, LLMC=0cm ,NLL=0  NHL=0",,,"2,547"
