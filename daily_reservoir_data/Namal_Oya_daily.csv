@@ -1,4 +1,5 @@
 NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FSD_ft,Gross Capacity_Acft,Dead Storage_Acft,Active Storage_Acft,Date,Water Depth_ft,Gross Storage_Acft,Effective Storage_Acft,Effective Storage_per,Rainfall_Preceding Day_mm,Spilling,Remarks,DS IMPACT,Spilling_Cusec,Remind_Storage_Acft
-3,WEEK 20,2026-02-26,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",2/26/2026,39.4,"43,450","38,750",100.0, -,Yes,SD=(5''@1),Normal,25,-726
-3,WEEK 20,2026-02-27,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",2/27/2026,39.4,"43,450","38,750",100.0, -,Yes,SD=(5''@1),Normal,25,-726
-3,WEEK 20,2026-03-01,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",3/1/2026,39.3,"43,275","38,575",100.0, -,Yes,SD=(5''@1),Normal,25,-551
+3,WEEK 20,2026-02-26,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",2/26/2026,39.4,"43,450","38,750",100.0, -,Yes,SD=(5''@1),Normal,25.0,-726
+3,WEEK 20,2026-02-27,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",2/27/2026,39.4,"43,450","38,750",100.0, -,Yes,SD=(5''@1),Normal,25.0,-726
+3,WEEK 20,2026-03-01,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",3/1/2026,39.3,"43,275","38,575",100.0, -,Yes,SD=(5''@1),Normal,25.0,-551
+3,WEEK 20,2026-03-03,Namal Oya,7.295065474,81.514778,AMPARA,Ampara,"3,699",39.0,"42,724","4,700","38,024",3/3/2026,39.3,"43,275","38,575",100.0, -,Yes,SD=(5''@1),Normal,25.0,-551
