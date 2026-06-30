@@ -103,3 +103,4 @@ NO,Week No,UPDATED_DATE,RESERVOIR,Latitude,Longitude,Range,Division,Extent_Ac,FS
 20,WEEK 41,2026-06-26,Ambewela,6.869390331,80.80565819,BADULLA,Badulla,"1,006",18.0,"2,050",650,"1,400",6/26/2026,17.83,"2,035","1,385",98.93,0.0,No,"Spill=(0"") SD=(2"") RB=0 LB=0"",Btm outlet=0",,,15
 20,WEEK 41,2026-06-27,Ambewela,6.869390331,80.80565819,BADULLA,Badulla,"1,006",18.0,"2,050",650,"1,400",6/27/2026,17.83,"2,035","1,385",98.93,0.0,No,"Spill=(0"") SD=(2"") RB=0 LB=0"",Btm outlet=0",,,15
 20,WEEK 41,2026-06-28,Ambewela,6.869390331,80.80565819,BADULLA,Badulla,"1,006",18.0,"2,050",650,"1,400",6/28/2026,17.92,"2,043","1,393",99.46, -,No,"Spill=(0"") SD=(2"") RB=0 LB=0"",Btm outlet=0",,,8
+20,WEEK 42,2026-06-30,Ambewela,6.869390331,80.80565819,BADULLA,Badulla,"1,006",18.0,"2,050",650,"1,400",6/30/2026,18.08,"2,050","1,400",100.0,17.0,Yes,"Spill=(1"") SD=(2"") RB=0 LB=0"",Btm outlet=0",Normal,,0
