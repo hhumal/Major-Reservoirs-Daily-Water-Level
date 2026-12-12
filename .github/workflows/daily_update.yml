@@ -40,7 +40,7 @@ jobs:
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add daily_reservoir_data/
+          git add daily_reservoir_data/ medium_daily_reservoir_data/
           
           # This command ensures it only commits if there are actual changes
           git commit -m "Automated daily data update" || echo "No new data to commit"

@@ -1,84 +1,148 @@
 import os
+import re
+
 import pandas as pd
 
-# The base Google Sheets URL and the specific GID for the daily updates
+# The base Google Sheets URL and the GID for each daily table
 BASE_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcSGhi9RESl7CMCl1TQnrKe07Gx5Q696YiSB9jneIHqIP9lifpqSErgI3D5k9KtQXSdW5JpycIIr5e/pub"
-MAJOR_UPDATE_GID = "1238978530"
 
-# Directory to store the individual reservoir daily files
-OUTPUT_DIR = "daily_reservoir_data"
-if not os.path.exists(OUTPUT_DIR):
-    os.makedirs(OUTPUT_DIR)
-    print(f"📁 Created directory: '{OUTPUT_DIR}'")
+SOURCES = [
+    {"name": "Major", "gid": "1238978530", "output_dir": "daily_reservoir_data"},
+    {"name": "Medium", "gid": "562386515", "output_dir": "medium_daily_reservoir_data"},
+]
 
-print("=====================================================")
-print(" 📥 DOWNLOADING DAILY UPDATES")
-print("=====================================================\n")
 
-csv_url = f"{BASE_SHEET_URL}?gid={MAJOR_UPDATE_GID}&single=true&output=csv"
+def fetch_sheet(gid):
+    csv_url = f"{BASE_SHEET_URL}?gid={gid}&single=true&output=csv"
+    # Read raw so title rows above the real header can be detected and skipped
+    return pd.read_csv(csv_url, header=None, dtype=str, keep_default_na=False)
 
-try:
-    print("Fetching 'Major Reservoir' daily data...")
-    daily_df = pd.read_csv(csv_url)
-except Exception as e:
-    print(f"❌ Failed to download data: {e}")
-    exit(1) # Exit with an error code so GitHub Actions knows it failed
 
-# Standardize Reservoir and Date columns
-res_col = next((c for c in daily_df.columns if 'reservoir' in c.lower() or 'res_name' in c.lower()), None)
-date_col = next((c for c in daily_df.columns if 'updated date' in c.lower() or 'date' in c.lower() or 'time' in c.lower()), None)
+def find_header_row(raw):
+    for i in range(min(12, len(raw))):
+        cells = [str(value).strip().upper() for value in raw.iloc[i]]
+        if cells and cells[0] == "NO" and any("RESERVOIR" in cell for cell in cells):
+            return i
+    return 0
 
-if res_col and res_col != 'RESERVOIR':
-    daily_df = daily_df.rename(columns={res_col: 'RESERVOIR'})
-if date_col and date_col != 'UPDATED_DATE':
-    daily_df = daily_df.rename(columns={date_col: 'UPDATED_DATE'})
 
-# Convert to proper datetime format
-if 'UPDATED_DATE' in daily_df.columns:
-    daily_df['UPDATED_DATE'] = pd.to_datetime(daily_df['UPDATED_DATE'], errors='coerce')
+def sheet_anchor(raw, header_row):
+    # Medium tables date rows as "12-Dec" with no year; the title block carries it
+    text = " ".join(str(value) for value in raw.iloc[:header_row].values.ravel())
+    match = re.search(r"\b\d{1,2}-[A-Za-z]+-\d{4}\b", text)
+    if match:
+        return pd.to_datetime(match.group(0), dayfirst=True, errors="coerce")
+    return pd.Timestamp.today().normalize()
 
-print("\n=====================================================")
-print(" 🔄 APPENDING DATA TO SEPARATE CSVs")
-print("=====================================================\n")
 
-unique_reservoirs = daily_df['RESERVOIR'].dropna().unique()
+def parse_date(value, anchor):
+    text = str(value).strip()
+    if not text:
+        return pd.NaT
+    if re.fullmatch(r"\d{1,2}-[A-Za-z]{3,}", text):
+        return pd.to_datetime(
+            f"{text}-{anchor.year}", format="%d-%b-%Y", errors="coerce"
+        )
+    return pd.to_datetime(text, errors="coerce")
 
-total_created = 0
-total_updated = 0
 
-for res in unique_reservoirs:
-    # Clean reservoir name for a safe, valid filename
-    safe_res = "".join([c for c in str(res) if c.isalnum() or c == ' ']).strip().replace(" ", "_")
-    filepath = os.path.join(OUTPUT_DIR, f"{safe_res}_daily.csv")
-    
-    # Isolate data for just this specific reservoir
-    res_df = daily_df[daily_df['RESERVOIR'] == res].copy()
-    
-    if os.path.exists(filepath):
-        # File exists: Load it, append new data, and deduplicate
-        existing_df = pd.read_csv(filepath)
-        if 'UPDATED_DATE' in existing_df.columns:
-            existing_df['UPDATED_DATE'] = pd.to_datetime(existing_df['UPDATED_DATE'], errors='coerce')
-            
-        combined_df = pd.concat([existing_df, res_df], ignore_index=True)
-        
-        # Drop duplicate days (keeping the latest pulled version) and sort
-        if 'UPDATED_DATE' in combined_df.columns:
-            combined_df = combined_df.drop_duplicates(subset=['UPDATED_DATE'], keep='last')
-            combined_df = combined_df.sort_values(by='UPDATED_DATE')
+def normalize(raw, header_row, anchor):
+    df = raw.iloc[header_row + 1:].copy()
+    df.columns = [str(column).strip() for column in raw.iloc[header_row]]
+
+    # Drop the notes and district-summary blocks that follow the tank rows
+    blank = df.apply(lambda row: all(str(value).strip() == "" for value in row), axis=1)
+    if blank.any():
+        df = df.loc[: blank.idxmax() - 1]
+
+    res_col = next((column for column in df.columns if "reservoir" in column.lower()), None)
+    date_col = next(
+        (
+            column
+            for column in df.columns
+            if column.upper() in ("DATE", "UPDATE DATE", "UPDATED DATE")
+        ),
+        None,
+    )
+
+    if res_col is None or date_col is None:
+        raise ValueError(f"Could not find reservoir/date columns in {df.columns.tolist()}")
+
+    df = df.rename(columns={res_col: "RESERVOIR", date_col: "UPDATED_DATE"})
+    df["RESERVOIR"] = df["RESERVOIR"].astype(str).str.strip()
+    df["UPDATED_DATE"] = df["UPDATED_DATE"].map(
+        lambda value: parse_date(value, anchor)
+    )
+
+    # Keep day-month rows on the right side of a year boundary
+    too_early = df["UPDATED_DATE"] < anchor - pd.Timedelta(days=180)
+    too_late = df["UPDATED_DATE"] > anchor + pd.Timedelta(days=180)
+    df.loc[too_early, "UPDATED_DATE"] += pd.DateOffset(years=1)
+    df.loc[too_late, "UPDATED_DATE"] -= pd.DateOffset(years=1)
+
+    return df[df["RESERVOIR"] != ""]
+
+
+def update_source(source):
+    print(f"Fetching '{source['name']}' daily data (gid {source['gid']})...")
+    raw = fetch_sheet(source["gid"])
+    header_row = find_header_row(raw)
+    anchor = sheet_anchor(raw, header_row)
+    daily_df = normalize(raw, header_row, anchor)
+
+    output_dir = source["output_dir"]
+    os.makedirs(output_dir, exist_ok=True)
+
+    created = 0
+    updated = 0
+
+    for reservoir in daily_df["RESERVOIR"].dropna().unique():
+        safe_res = "".join(
+            char for char in str(reservoir) if char.isalnum() or char == " "
+        ).strip().replace(" ", "_")
+        filepath = os.path.join(output_dir, f"{safe_res}_daily.csv")
+        res_df = daily_df[daily_df["RESERVOIR"] == reservoir].copy()
+
+        if os.path.exists(filepath):
+            existing_df = pd.read_csv(filepath)
+            if "UPDATED_DATE" in existing_df.columns:
+                existing_df["UPDATED_DATE"] = pd.to_datetime(
+                    existing_df["UPDATED_DATE"], errors="coerce"
+                )
+
+            combined_df = pd.concat([existing_df, res_df], ignore_index=True)
+            combined_df = combined_df.drop_duplicates(
+                subset=["UPDATED_DATE"], keep="last"
+            )
+            combined_df = combined_df.sort_values(by="UPDATED_DATE")
+            combined_df.to_csv(filepath, index=False)
+            updated += 1
         else:
-            combined_df = combined_df.drop_duplicates()
-            
-        combined_df.to_csv(filepath, index=False)
-        total_updated += 1
-    else:
-        # File doesn't exist yet: Create it
-        if 'UPDATED_DATE' in res_df.columns:
-            res_df = res_df.sort_values(by='UPDATED_DATE')
-        res_df.to_csv(filepath, index=False)
-        total_created += 1
+            res_df = res_df.sort_values(by="UPDATED_DATE")
+            res_df.to_csv(filepath, index=False)
+            created += 1
 
-print(" 🎉 UPDATE COMPLETE")
-print("=====================================================")
-print(f"Files newly created: {total_created}")
-print(f"Files appended/updated with new data: {total_updated}")
+    print(
+        f"  {source['name']}: {len(daily_df)} rows, "
+        f"{created} created, {updated} updated"
+    )
+
+
+def main():
+    print("=====================================================")
+    print(" 📥 DOWNLOADING DAILY UPDATES")
+    print("=====================================================\n")
+
+    for source in SOURCES:
+        try:
+            update_source(source)
+        except Exception as error:
+            print(f"❌ Failed to update {source['name']} data: {error}")
+            raise SystemExit(1)
+
+    print("\n 🎉 UPDATE COMPLETE")
+    print("=====================================================")
+
+
+if __name__ == "__main__":
+    main()
