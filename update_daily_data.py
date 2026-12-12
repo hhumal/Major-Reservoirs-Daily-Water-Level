@@ -46,17 +46,23 @@ def parse_date(value, anchor):
     return pd.to_datetime(text, errors="coerce")
 
 
+def is_legacy_column(name):
+    # Headers written by earlier runs for blank sheet columns
+    text = str(name)
+    return text.startswith("Unnamed:") or text.upper().startswith("EXTRA")
+
+
 def normalize(raw, header_row, anchor):
     df = raw.iloc[header_row + 1:].copy()
 
     # The medium sheet repeats headers and leaves some blank; pandas 3.x needs unique labels
     columns = []
     seen = {}
-    for value in raw.iloc[header_row]:
-        name = str(value).strip() or "EXTRA"
+    for index, value in enumerate(raw.iloc[header_row]):
+        name = str(value).strip() or f"COL_{index + 1}"
         if name in seen:
             seen[name] += 1
-            name = f"{name}_{seen[name]}"
+            name = f"{name}_{seen[name] + 1}"
         else:
             seen[name] = 0
         columns.append(name)
@@ -117,6 +123,13 @@ def update_source(source):
 
         if os.path.exists(filepath):
             existing_df = pd.read_csv(filepath)
+            legacy = [
+                column
+                for column in existing_df.columns
+                if is_legacy_column(column)
+            ]
+            if legacy:
+                existing_df = existing_df.drop(columns=legacy)
             if "UPDATED_DATE" in existing_df.columns:
                 existing_df["UPDATED_DATE"] = pd.to_datetime(
                     existing_df["UPDATED_DATE"], errors="coerce"
