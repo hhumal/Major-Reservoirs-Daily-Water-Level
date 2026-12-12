@@ -48,7 +48,19 @@ def parse_date(value, anchor):
 
 def normalize(raw, header_row, anchor):
     df = raw.iloc[header_row + 1:].copy()
-    df.columns = [str(column).strip() for column in raw.iloc[header_row]]
+
+    # The medium sheet repeats headers and leaves some blank; pandas 3.x needs unique labels
+    columns = []
+    seen = {}
+    for value in raw.iloc[header_row]:
+        name = str(value).strip() or "EXTRA"
+        if name in seen:
+            seen[name] += 1
+            name = f"{name}_{seen[name]}"
+        else:
+            seen[name] = 0
+        columns.append(name)
+    df.columns = columns
 
     # Drop the notes and district-summary blocks that follow the tank rows
     blank = df.apply(lambda row: all(str(value).strip() == "" for value in row), axis=1)
