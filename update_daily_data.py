@@ -43,6 +43,17 @@ def parse_date(value, anchor):
         return pd.to_datetime(
             f"{text}-{anchor.year}", format="%d-%b-%Y", errors="coerce"
         )
+    if re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", text):
+        # The sheet mixes D/M/Y and M/D/Y; pick the reading closest to the sheet date
+        day_first = pd.to_datetime(text, format="%d/%m/%Y", errors="coerce")
+        month_first = pd.to_datetime(text, format="%m/%d/%Y", errors="coerce")
+        if pd.isna(day_first):
+            return month_first
+        if pd.isna(month_first):
+            return day_first
+        if abs((day_first - anchor).days) <= abs((month_first - anchor).days):
+            return day_first
+        return month_first
     return pd.to_datetime(text, errors="coerce")
 
 
